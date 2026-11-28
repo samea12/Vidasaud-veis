@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vida Saudável – Saúde e Bem-Estar</title>
+<meta name="description" content="Encontre postos de saúde, fale com médicos, organize lembretes de remédios e tenha contatos de emergência à mão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: 'oklch(0.42 0.12 245)',
+        'primary-soft': 'oklch(0.95 0.03 240)',
+        accent: 'oklch(0.62 0.11 185)',
+        'accent-soft': 'oklch(0.95 0.04 185)',
+        destructive: 'oklch(0.55 0.2 25)',
+        'destructive-soft': 'oklch(0.96 0.03 25)',
+        success: 'oklch(0.55 0.13 150)',
+        muted: 'oklch(0.96 0.01 230)',
+        border: 'oklch(0.91 0.015 240)',
+        card: '#ffffff',
+        background: 'oklch(0.985 0.006 230)',
+        foreground: 'oklch(0.22 0.04 250)',
+      },
+      fontFamily: {
+        sans: ['Manrope','system-ui','sans-serif'],
+        display: ['Fraunces','Georgia','serif'],
+      },
+      boxShadow: { card: '0 1px 2px oklch(0.3 0.05 250 / 0.06), 0 8px 24px -12px oklch(0.3 0.05 250 / 0.18)' },
+      keyframes: {
+        breathe: { '0%,100%': { transform: 'scale(.7)' }, '50%': { transform: 'scale(1.15)' } }
+      },
+      animation: { breathe: 'breathe 8s ease-in-out infinite' }
+    }
+  }
+}
+</script>
+<style>
+:root { --fs: 17px; }
+html { scroll-padding-top: 90px; font-size: var(--fs); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.bg-hero { background-image: linear-gradient(135deg, oklch(0.3 0.09 250), oklch(0.45 0.11 220)); }
+</style>
+</head>
+<body class="bg-background text-foreground">
+
+<!-- ===== HEADER ===== -->
+<header class="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+      </span>
+      <span class="font-display text-lg font-semibold">Vida Saudável</span>
+    </a>
+    <nav class="hidden gap-1 lg:flex" id="nav-desktop"></nav>
+    <div class="flex items-center gap-1" aria-label="Tamanho da letra">
+      <button onclick="ajustarFonte(-1)" aria-label="Diminuir letra" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card hover:bg-muted transition active:scale-95">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+      </button>
+      <span class="px-1 text-xs font-semibold text-gray-500">Aa</span>
+      <button onclick="ajustarFonte(1)" aria-label="Aumentar letra" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card hover:bg-muted transition active:scale-95">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="flex gap-1 overflow-x-auto px-4 pb-2 lg:hidden" id="nav-mobile"></nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="bg-hero text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[.18em] opacity-80" id="saudacao">Olá</p>
+      <h1 class="mt-3 font-display text-4xl font-semibold leading-tight md:text-6xl">Cuidar de você é o nosso compromisso!</h1>
+      <p class="mt-5 max-w-xl text-lg opacity-85">Encontre postos de saúde, fale com médicos, receba lembretes dos seus remédios e tenha contatos de emergência sempre à mão.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="tel:192" class="inline-flex items-center gap-2 rounded-lg bg-destructive px-6 py-3.5 text-base font-semibold text-white transition hover:opacity-90 active:scale-[.98]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10H6M8 18h-1.5a1.5 1.5 0 0 1-1.5-1.5v-9a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V9"/><path d="M17 17h.01"/><path d="M13 17h.01"/><path d="M17 13h.01"/><path d="M21 13h.01"/><path d="M17 21h.01"/><path d="M13 21h.01"/><path d="M21 17h.01"/><path d="M15 3v4"/><path d="M11 3v4"/><path d="M17 3v4"/><path d="M2 16v2a4 4 0 0 0 4 4h12"/></svg>
+          Emergência: ligar 192
+        </a>
+        <a href="#postos" class="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3.5 text-base font-semibold transition hover:bg-white/10 active:scale-[.98]">
+          Encontrar atendimento
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3 self-center">
+      <a href="tel:192" class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur transition hover:bg-white/20">
+        <div class="font-display text-3xl font-semibold">192</div><div class="text-sm opacity-80">SAMU</div>
+      </a>
+      <a href="tel:193" class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur transition hover:bg-white/20">
+        <div class="font-display text-3xl font-semibold">193</div><div class="text-sm opacity-80">Bombeiros</div>
+      </a>
+      <a href="tel:190" class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur transition hover:bg-white/20">
+        <div class="font-display text-3xl font-semibold">190</div><div class="text-sm opacity-80">Polícia</div>
+      </a>
+      <a href="tel:136" class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur transition hover:bg-white/20">
+        <div class="font-display text-3xl font-semibold">136</div><div class="text-sm opacity-80">Disque Saúde</div>
+      </a>
+      <p class="col-span-2 text-center text-xs opacity-70">Toque para ligar · ligação gratuita</p>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl divide-y divide-border px-5">
+
+  <!-- ===== POSTOS ===== -->
+  <section id="postos" class="py-12 md:py-16">
+    <p class="text-xs font-bold uppercase tracking-[.18em] text-accent">Perto de você</p>
+    <h2 class="mt-2 font-display text-3xl font-semibold md:text-4xl">Encontre atendimento próximo</h2>
+    <p class="mt-2 max-w-2xl text-gray-500">Usamos sua localização para abrir o mapa com as unidades mais próximas.</p>
+    <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4" id="postos-grid"></div>
+    <p id="postos-msg" class="mt-4 text-sm text-gray-500" role="status"></p>
+  </section>
+
+  <!-- ===== MÉDICOS ===== -->
+  <section id="medicos" class="py-12 md:py-16">
+    <p class="text-xs font-bold uppercase tracking-[.18em] text-accent">Atendimento</p>
+    <h2 class="mt-2 font-display text-3xl font-semibold md:text-4xl">Fale com um médico</h2>
+    <p class="mt-2 max-w-2xl text-gray-500">Escolha a forma mais fácil para você: WhatsApp ou Direct do Instagram.</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-3" id="medicos-grid"></div>
+  </section>
+
+  <!-- ===== HOSPITAL ===== -->
+  <section id="hospital" class="py-12 md:py-16">
+    <p class="text-xs font-bold uppercase tracking-[.18em] text-accent">Hospital</p>
+    <h2 class="mt-2 font-display text-3xl font-semibold md:text-4xl">Contato direto com o hospital</h2>
+    <p class="mt-2 max-w-2xl text-gray-500">Fale com a equipe do hospital a qualquer hora.</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <div class="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-destructive-soft text-destructive">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 10H6M8 18h-1.5a1.5 1.5 0 0 1-1.5-1.5v-9a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V9"/><path d="M2 16v2a4 4 0 0 0 4 4h12"/></svg>
+        </div>
+        <h3 class="mt-4 font-semibold">Emergência 24h</h3>
+        <p class="mb-5 mt-1 text-sm text-gray-500">Atendimento imediato.</p>
+        <a class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-destructive px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]" href="tel:192">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Ligar 192
+        </a>
+      </div>
+      <div class="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01M9 18h6"/></svg>
+        </div>
+        <h3 class="mt-4 font-semibold">Recepção</h3>
+        <p class="mb-5 mt-1 text-sm text-gray-500">Informações, visitas e consultas.</p>
+        <a class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]" href="tel:+558632000000">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Ligar
+        </a>
+      </div>
+      <div class="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        </div>
+        <h3 class="mt-4 font-semibold">WhatsApp do hospital</h3>
+        <p class="mb-5 mt-1 text-sm text-gray-500">Converse com a equipe por mensagem.</p>
+        <a class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-success px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]" target="_blank" rel="noopener" href="https://wa.me/558632000000?text=Ol%C3%A1%2C%20preciso%20de%20informa%C3%A7%C3%B5es.">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Conversar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BEM-ESTAR ===== -->
+  <section id="bem" class="py-12 md:py-16">
+    <p class="text-xs font-bold uppercase tracking-[.18em] text-accent">Bem-estar</p>
+    <h2 class="mt-2 font-display text-3xl font-semibold md:text-4xl">Seu cuidado de hoje</h2>
+    <p class="mt-2 max-w-2xl text-gray-500">Pequenos hábitos fazem muita diferença.</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+
+      <!-- Água -->
+      <div class="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <h3 class="font-semibold flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-soft text-primary">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+          </span>
+          Água de hoje
+        </h3>
+        <div class="mt-5 flex flex-wrap gap-2" id="copos"></div>
+        <div class="mt-4 h-2 overflow-hidden rounded-full bg-muted"><div id="agua-barra" class="h-full rounded-full bg-primary transition-all" style="width:0%"></div></div>
+        <p class="mt-3 text-sm text-gray-500" id="agua-texto"></p>
+      </div>
+
+      <!-- IMC -->
+      <div class="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <h3 class="font-semibold flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+          </span>
+          Calculadora de IMC
+        </h3>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <input id="peso" type="number" inputmode="decimal" placeholder="Peso (kg)" aria-label="Peso em kg" class="w-full min-w-[120px] flex-1 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+          <input id="altura" type="number" inputmode="numeric" placeholder="Altura (cm)" aria-label="Altura em cm" class="w-full min-w-[120px] flex-1 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+        </div>
+        <button onclick="calcularIMC()" class="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]">Calcular</button>
+        <p id="imc-resultado" class="mt-3 hidden rounded-lg bg-muted p-3 text-sm"></p>
+      </div>
+
+      <!-- Respiração -->
+      <div class="rounded-2xl border border-border bg-card p-6 shadow-card text-center">
+        <h3 class="font-semibold flex items-center gap-2 text-left">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+          </span>
+          Respiração calma
+        </h3>
+        <div class="my-6 flex h-36 items-center justify-center">
+          <div id="circulo-resp" class="flex h-32 w-32 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent ring-8 ring-accent-soft/50">Pronto?</div>
+        </div>
+        <button id="btn-resp" onclick="toggleRespiracao()" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]">Iniciar exercício</button>
+      </div>
+
+      <!-- Dica -->
+      <div class="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <h3 class="font-semibold flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-soft text-primary">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          </span>
+          Dica de saúde
+        </h3>
+        <p id="dica-texto" class="mt-5 min-h-[4.5em] font-display text-xl leading-snug"></p>
+        <button onclick="novaDica()" class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold transition hover:bg-muted active:scale-[.98]">Nova dica</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REMÉDIOS ===== -->
+  <section id="remedios" class="py-12 md:py-16">
+    <p class="text-xs font-bold uppercase tracking-[.18em] text-accent">Lembretes</p>
+    <h2 class="mt-2 font-display text-3xl font-semibold md:text-4xl">Lembrete de remédios</h2>
+    <p class="mt-2 max-w-2xl text-gray-500">Cadastre o remédio e o horário. Um alarme avisa você na hora certa (mantenha esta página aberta).</p>
+    <div class="mt-8 rounded-2xl border border-border bg-card p-6 shadow-card">
+      <form class="flex flex-wrap gap-3" onsubmit="return adicionarRemedio(event)">
+        <input id="rem-nome" class="w-full min-w-[140px] flex-1 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Nome do remédio" required aria-label="Nome do remédio">
+        <input id="rem-hora" type="time" required aria-label="Horário" class="w-full max-w-[160px] rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>
+          Adicionar
+        </button>
+        <button type="button" onclick="pedirNotificacao()" class="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold transition hover:bg-muted active:scale-[.98]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          Ativar notificações
+        </button>
+      </form>
+      <ul id="rem-lista" class="mt-5 divide-y divide-border"></ul>
+    </div>
+  </section>
+
+  <!-- ===== FAMÍLIA ===== -->
+  <section id="familia" class="py-12 md:py-16">
+    <p class="text-xs font-bold uppercase tracking-[.18em] text-accent">Rede de apoio</p>
+    <h2 class="mt-2 font-display text-3xl font-semibold md:text-4xl">Contatos de família e emergência</h2>
+    <p class="mt-2 max-w-2xl text-gray-500">Salve pessoas de confiança para ligar rápido em qualquer situação.</p>
+    <div class="mt-8 rounded-2xl border border-border bg-card p-6 shadow-card">
+      <form class="flex flex-wrap gap-3" onsubmit="return salvarContato(event)">
+        <input id="fam-nome" class="w-full min-w-[140px] flex-1 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Nome (ex.: Maria, filha)" required aria-label="Nome">
+        <input id="fam-tel" type="tel" class="w-full min-w-[140px] flex-1 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Telefone com DDD" required aria-label="Telefone">
+        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>
+          Salvar
+        </button>
+      </form>
+      <ul id="fam-lista" class="mt-5 divide-y divide-border"></ul>
+    </div>
+  </section>
+
+  <!-- ===== SUS DIGITAL ===== -->
+  <section id="sus" class="py-12 md:py-16">
+    <div class="overflow-hidden rounded-3xl bg-hero text-white shadow-card">
+      <div class="grid gap-10 p-7 md:grid-cols-[1.15fr_1fr] md:p-12">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.18em] opacity-80">Serviço oficial do governo</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold md:text-4xl">App Meu SUS Digital</h2>
+          <p class="mt-3 max-w-xl opacity-85">O aplicativo oficial do Ministério da Saúde, antigo Conecte SUS, guarda no celular suas vacinas, exames, atendimentos e medicamentos. É gratuito e só precisa de uma conta gov.br.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold transition hover:bg-white/20 active:scale-[.98]" href="https://play.google.com/store/apps/details?id=br.gov.datasus.cnsdigital&hl=pt_BR" target="_blank" rel="noopener">Baixar no Google Play</a>
+            <a class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold transition hover:bg-white/20 active:scale-[.98]" href="https://apps.apple.com/br/app/meu-sus-digital/id1045754608" target="_blank" rel="noopener">Baixar na App Store</a>
+            <a class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold transition hover:bg-white/20 active:scale-[.98]" href="https://meususdigital.saude.gov.br/" target="_blank" rel="noopener">Usar pelo navegador</a>
+          </div>
+          <p class="mt-4 text-xs opacity-70">Os botões abrem a página oficial do app. Nada é cadastrado aqui neste site.</p>
+        </div>
+        <ul class="grid gap-3 self-center sm:grid-cols-2">
+          <li class="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur"><div class="font-semibold">Vacinação</div><p class="mt-1 text-sm opacity-80">Caderneta digital e certificado de vacinação.</p></li>
+          <li class="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur"><div class="font-semibold">Exames e atendimentos</div><p class="mt-1 text-sm opacity-80">Resultados e histórico do que foi feito no SUS.</p></li>
+          <li class="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur"><div class="font-semibold">Medicamentos</div><p class="mt-1 text-sm opacity-80">Remédios do Farmácia Popular e da sua lista.</p></li>
+          <li class="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur"><div class="font-semibold">Fila e agendamentos</div><p class="mt-1 text-sm opacity-80">Transplantes, consultas e serviços perto de você.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t border-border bg-card">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-center text-sm text-gray-500 md:flex-row md:text-left">
+    <div class="flex items-center gap-2">Projeto Integrador – Saúde e Bem-Estar</div>
+    <div>Em caso de emergência, ligue 192. Este site não substitui atendimento médico.</div>
+  </div>
+</footer>
+
+<!-- ===== ALERTA REMÉDIO ===== -->
+<div id="alerta-remedio" class="fixed inset-x-4 bottom-4 z-50 mx-auto hidden max-w-md rounded-2xl bg-destructive p-5 text-center text-white shadow-card" role="alert">
+  <p class="mt-2 font-display text-xl font-semibold">Hora do remédio!</p>
+  <p id="alerta-remedio-info" class="opacity-90"></p>
+  <button class="mt-4 inline-flex items-center justify-center gap-2 rounded-lg bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition active:scale-[.98]" onclick="document.getElementById('alerta-remedio').classList.add('hidden')">Já tomei</button>
+</div>
+
+<script>
+// ====== CONFIGURAÇÃO (troque pelos números reais) ======
+const HOSPITAL_TEL = "+558632000000";
+const MEDICOS = [
+  { nome: "Dra. Ana Souza", esp: "Clínica geral", wa: "558691111111", ig: "dra.anasouza" },
+  { nome: "Dr. Carlos Lima", esp: "Cardiologia", wa: "558692222222", ig: "dr.carloslima" },
+  { nome: "Dra. Beatriz Rocha", esp: "Pediatria", wa: "558693333333", ig: "dra.beatrizrocha" },
+];
+const DICAS = [
+  "Beba água ao longo do dia, mesmo sem sentir sede.",
+  "Caminhar 30 minutos por dia ajuda o coração e o humor.",
+  "Dormir de 7 a 8 horas renova o corpo e a mente.",
+  "Frutas, verduras e legumes devem estar no prato todos os dias.",
+  "Lave bem as mãos antes de comer e depois de usar o banheiro.",
+  "Proteja-se do sol: use chapéu e protetor solar.",
+  "Faça check-ups regulares, mesmo quando se sentir bem.",
+  "Conversar com amigos e família faz bem para a saúde mental.",
+];
+
+// ====== Fonte ======
+let fs = parseInt(localStorage.getItem("tam") || "17", 10);
+function aplicarFonte() { document.documentElement.style.setProperty("--fs", fs + "px"); localStorage.setItem("tam", fs); }
+function ajustarFonte(d) { fs = Math.min(24, Math.max(14, fs + d)); aplicarFonte(); }
+aplicarFonte();
+
+// ====== Saudação ======
+(function () {
+  const h = new Date().getHours();
+  document.getElementById("saudacao").textContent = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+})();
+
+// ====== Navegação ======
+const NAV = [["postos","Postos"],["medicos","Médicos"],["hospital","Hospital"],["bem","Bem-estar"],["remedios","Remédios"],["familia","Família"],["sus","SUS Digital"]];
+document.getElementById("nav-desktop").innerHTML = NAV.map(([id,l]) =>
+  `<a href="#${id}" class="rounded-md px-3 py-2 text-sm font-medium text-gray-500 hover:bg-muted hover:text-foreground">${l}</a>`).join("");
+document.getElementById("nav-mobile").innerHTML = NAV.map(([id,l]) =>
+  `<a href="#${id}" class="shrink-0 rounded-full bg-muted px-3 py-1.5 text-xs font-semibold">${l}</a>`).join("");
+
+// ====== Postos ======
+const ICONES = {
+  pin: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+};
+const POSTOS = [
+  { q: "posto de saúde", t: "Postos de saúde", d: "Unidades básicas (UBS)", icone: "M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" },
+  { q: "UPA pronto atendimento", t: "UPA", d: "Pronto atendimento 24h", icone: "" },
+  { q: "hospital", t: "Hospitais", d: "Atendimento completo", icone: "" },
+  { q: "farmácia", t: "Farmácias", d: "Remédios e orientação", icone: "" },
+];
+const ICON_SVG = {
+  posto: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>',
+  upa: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10H6M8 18h-1.5a1.5 1.5 0 0 1-1.5-1.5v-9a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V9"/><path d="M2 16v2a4 4 0 0 0 4 4h12"/></svg>',
+  hospital: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4M14 8h-4"/><path d="M3 22h18"/><path d="M19 22v-3a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M5 6v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1Z"/></svg>',
+  farmacia: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+};
+function perto(q) {
+  const base = "https://www.google.com/maps/search/" + encodeURIComponent(q + " perto de mim");
+  const msg = document.getElementById("postos-msg");
+  if (!navigator.geolocation) { window.open(base, "_blank"); return; }
+  msg.textContent = "Buscando sua localização…";
+  navigator.geolocation.getCurrentPosition(
+    (p) => { msg.textContent = "Abrindo o mapa…"; window.open(`https://www.google.com/maps/search/${encodeURIComponent(q)}/@${p.coords.latitude},${p.coords.longitude},15z`, "_blank"); },
+    () => { msg.textContent = "Não foi possível usar sua localização. Abrindo busca geral."; window.open(base, "_blank"); },
+    { timeout: 8000 }
+  );
+}
+const postosKeys = ["posto","upa","hospital","farmacia"];
+document.getElementById("postos-grid").innerHTML = POSTOS.map((p, i) => `
+  <button onclick="perto('${p.q.replace(/'/g, "\\'")}')" class="rounded-2xl border border-border bg-card p-6 shadow-card text-left transition hover:-translate-y-0.5 hover:border-primary">
+    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary">${ICON_SVG[postosKeys[i]]}</div>
+    <h3 class="mt-4 font-semibold">${p.t}</h3>
+    <p class="text-sm text-gray-500">${p.d}</p>
+    <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">${ICONES.pin} Ver no mapa</span>
+  </button>`).join("");
+
+// ====== Médicos ======
+const WA_ICON = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+const IG_ICON = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
+document.getElementById("medicos-grid").innerHTML = MEDICOS.map((m) => `
+  <div class="rounded-2xl border border-border bg-card p-6 shadow-card">
+    <div class="flex items-center gap-3">
+      <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft font-display text-lg font-semibold text-primary">${m.nome.split(" ").slice(1).map(w => w.charAt(0)).join("")}</div>
+      <div><h3 class="font-semibold">${m.nome}</h3><p class="text-sm text-gray-500">${m.esp}</p></div>
+    </div>
+    <div class="mt-5 flex gap-2">
+      <a class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-success px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]" target="_blank" rel="noopener" href="https://wa.me/${m.wa}?text=${encodeURIComponent("Olá, gostaria de uma orientação.")}">${WA_ICON} WhatsApp</a>
+      <a class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold transition hover:bg-muted active:scale-[.98]" target="_blank" rel="noopener" href="https://ig.me/m/${m.ig}">${IG_ICON} Direct</a>
+    </div>
+  </div>`).join("");
+
+// ====== Bem-estar: Água ======
+const HOJE = new Date().toDateString();
+let agua = JSON.parse(localStorage.getItem("agua") || '{"d":"","n":0}');
+function renderAgua() {
+  const n = agua.d === HOJE ? agua.n : 0;
+  document.getElementById("copos").innerHTML = Array.from({ length: 8 }, (_, i) => i + 1).map((i) => `
+    <button aria-label="Copo ${i}" onclick="marcarCopo(${i})"
+      class="flex h-11 w-11 items-center justify-center rounded-lg border transition ${i <= n ? "border-primary bg-primary text-white" : "border-border bg-muted text-gray-400 hover:border-primary"}">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+    </button>`).join("");
+  document.getElementById("agua-barra").style.width = (n / 8 * 100) + "%";
+  document.getElementById("agua-texto").textContent = n >= 8 ? "Parabéns! Meta de hoje concluída." : `${n} de 8 copos · faltam ${8 - n}`;
+}
+function marcarCopo(i) {
+  const n = agua.d === HOJE ? agua.n : 0;
+  agua = { d: HOJE, n: n === i ? i - 1 : i };
+  localStorage.setItem("agua", JSON.stringify(agua));
+  renderAgua();
+}
+renderAgua();
+
+// ====== IMC ======
+function calcularIMC() {
+  const p = parseFloat(document.getElementById("peso").value);
+  const h = parseFloat(document.getElementById("altura").value) / 100;
+  const r = document.getElementById("imc-resultado");
+  if (!(p > 0) || !(h > 0.5)) { r.textContent = "Digite peso e altura válidos."; r.classList.remove("hidden"); return; }
+  const v = p / (h * h);
+  const c = v < 18.5 ? "Abaixo do peso" : v < 25 ? "Peso normal" : v < 30 ? "Sobrepeso" : "Obesidade";
+  r.textContent = `IMC ${v.toFixed(1).replace(".", ",")} – ${c}. Converse com um profissional de saúde para orientação.`;
+  r.classList.remove("hidden");
+}
+
+// ====== Respiração ======
+let respOn = false, respTimer = null, respFase = "Inspire…";
+function toggleRespiracao() {
+  respOn = !respOn;
+  const c = document.getElementById("circulo-resp");
+  const b = document.getElementById("btn-resp");
+  if (respOn) {
+    respFase = "Inspire…"; c.textContent = respFase;
+    c.classList.add("animate-breathe");
+    b.textContent = "Parar"; b.className = "inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold transition hover:bg-muted active:scale-[.98]";
+    respTimer = setInterval(() => {
+      respFase = respFase === "Inspire…" ? "Solte o ar…" : "Inspire…";
+      c.textContent = respFase;
+    }, 4000);
+  } else {
+    clearInterval(respTimer);
+    c.classList.remove("animate-breathe");
+    c.textContent = "Pronto?";
+    b.textContent = "Iniciar exercício"; b.className = "inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]";
+  }
+}
+
+// ====== Dicas ======
+let di = 0;
+function renderDica() { document.getElementById("dica-texto").textContent = "“" + DICAS[di] + "”"; }
+function novaDica() { di = (di + 1) % DICAS.length; renderDica(); }
+renderDica();
+
+// ====== Remédios ======
+let rems = JSON.parse(localStorage.getItem("rems") || "[]");
+const feitos = {};
+function salvarRems() { localStorage.setItem("rems", JSON.stringify(rems)); }
+function adicionarRemedio(e) {
+  e.preventDefault();
+  const n = document.getElementById("rem-nome").value.trim();
+  const h = document.getElementById("rem-hora").value;
+  if (!n || !h) return false;
+  rems.push({ n, h });
+  rems.sort((a, b) => a.h < b.h ? -1 : 1);
+  salvarRems(); renderRems();
+  document.getElementById("rem-nome").value = ""; document.getElementById("rem-hora").value = "";
+  pedirNotificacao();
+  return false;
+}
+function removerRemedio(i) { rems.splice(i, 1); salvarRems(); renderRems(); }
+const PILL_ICON = '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>';
+const TRASH_ICON = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+function renderRems() {
+  const ul = document.getElementById("rem-lista");
+  if (!rems.length) { ul.innerHTML = '<li class="py-6 text-center text-sm text-gray-500">Nenhum lembrete cadastrado.</li>'; return; }
+  ul.innerHTML = rems.map((r, i) => `
+    <li class="flex items-center justify-between gap-3 py-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">${PILL_ICON}</div>
+        <div><div class="font-semibold">${r.n}</div><div class="text-sm text-gray-500">Todos os dias às ${r.h}</div></div>
+      </div>
+      <button class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card transition hover:bg-muted active:scale-95" aria-label="Apagar" onclick="removerRemedio(${i})">${TRASH_ICON}</button>
+    </li>`).join("");
+}
+function pedirNotificacao() {
+  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
+}
+function beep() {
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)(); let n = 0;
+    const t = () => { if (n++ > 5) return; const o = c.createOscillator(); o.frequency.value = 880; o.connect(c.destination); o.start(); setTimeout(() => { o.stop(); setTimeout(t, 250); }, 300); };
+    t();
+  } catch (e) {}
+}
+setInterval(() => {
+  const d = new Date();
+  const h = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  rems.forEach((r) => {
+    const k = d.toDateString() + r.h + r.n;
+    if (r.h === h && !feitos[k]) {
+      feitos[k] = 1;
+      document.getElementById("alerta-remedio-info").textContent = r.n + " – " + r.h;
+      document.getElementById("alerta-remedio").classList.remove("hidden");
+      beep();
+      try { if ("Notification" in window && Notification.permission === "granted") new Notification("Hora do remédio", { body: r.n + " – " + r.h }); } catch (e) {}
+    }
+  });
+}, 15000);
+renderRems();
+
+// ====== Família ======
+let fam = JSON.parse(localStorage.getItem("fam") || "[]");
+function salvarFam() { localStorage.setItem("fam", JSON.stringify(fam)); }
+function salvarContato(e) {
+  e.preventDefault();
+  const n = document.getElementById("fam-nome").value.trim();
+  const t = document.getElementById("fam-tel").value.trim();
+  if (!n || !t) return false;
+  fam.push({ n, t }); salvarFam(); renderFam();
+  document.getElementById("fam-nome").value = ""; document.getElementById("fam-tel").value = "";
+  return false;
+}
+function removerContato(i) { fam.splice(i, 1); salvarFam(); renderFam(); }
+const PHONE_ICON = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const USERS_ICON = '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+const HEART_ICON = '<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+function renderFam() {
+  const ul = document.getElementById("fam-lista");
+  if (!fam.length) { ul.innerHTML = `<li class="flex flex-col items-center gap-2 py-6 text-sm text-gray-500">${HEART_ICON} Nenhum contato salvo ainda.</li>`; return; }
+  ul.innerHTML = fam.map((f, i) => {
+    let n = f.t.replace(/\D/g, ""); if (n.length <= 11) n = "55" + n;
+    return `
+    <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary">${USERS_ICON}</div>
+        <div><div class="font-semibold">${f.n}</div><div class="text-sm text-gray-500">${f.t}</div></div>
+      </div>
+      <div class="flex gap-2">
+        <a class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[.98]" href="tel:+${n}">${PHONE_ICON} Ligar</a>
+        <a class="inline-flex w-10 items-center justify-center rounded-lg bg-success px-0 py-2.5 text-white transition hover:opacity-90 active:scale-[.98]" aria-label="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/${n}">${WA_ICON}</a>
+        <button class="inline-flex w-10 items-center justify-center rounded-lg border border-border bg-card transition hover:bg-muted active:scale-[.95]" aria-label="Apagar" onclick="removerContato(${i})">${TRASH_ICON}</button>
+      </div>
+    </li>`;
+  }).join("");
+}
+renderFam();
+</script>
+</body>
+</html>
